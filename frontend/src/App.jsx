@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faAngleDown } from '@fortawesome/free-solid-svg-icons'
+import { faX } from '@fortawesome/free-solid-svg-icons'
 
 function App() {
   const [jobs, setJobs] = useState([])
@@ -84,17 +87,11 @@ const handleMore = (job) => {
               <div className="text-sm text-gray-500 mt-1">{job.status}</div>
             </div>
             <div className="flex gap-3">
-              <button
-                onClick={() => handleMore(job.id)}
-                className="text-gray-600 hover:text-gray-800 font-medium"
-              >
-                More
+              <button onClick={() => handleMore(job.id)}>
+                <FontAwesomeIcon icon={faAngleDown} />
               </button>
-              <button
-                onClick={() => handleDelete(job.id)}
-                className="text-red-600 hover:text-red-800 font-medium"
-              >
-                Delete
+              <button onClick={() => handleDelete(job)}>
+                <FontAwesomeIcon icon={faX} style={{color: "rgb(255, 0, 0)",}} />
               </button>
             </div>
           </li>

@@ -15,10 +15,6 @@ app.add_middleware(
 )
 Base.metadata.create_all(bind=engine)
 
-@app.get("/")
-def read_root():
-    return {"message" : "Hello world"}
-
 @app.post("/jobs", response_model=JobResponse)
 def create_job(job: JobCreate, db: Session = Depends(get_db)):
     new_job = Job(**job.model_dump())
