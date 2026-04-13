@@ -4,6 +4,8 @@ function App() {
   const [jobs, setJobs] = useState([])
   const [company, setCompany] = useState('')
   const [role, setRole] = useState('')
+  const [selectedJob, setSelectedJob] = useState(null)
+
 
   useEffect(() => {
     fetch('http://127.0.0.1:8000/jobs')
@@ -35,36 +37,73 @@ fetch(`http://127.0.0.1:8000/jobs/${jobId}`, {
 })
 }
 
-  return (
-    <div>
-      <h1>Job Tracker</h1>
+const handleMore = (job) => {
+  setSelectedJob(job)
+}
 
-      <form onSubmit={handleSubmit}>
+  return (
+  <div className="min-h-screen bg-gray-100 py-8">
+    <div className="max-w-2xl mx-auto px-4">
+      <h1 className="text-4xl font-bold text-gray-900 mb-6">Job Tracker</h1>
+
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-6 rounded-lg shadow mb-6 flex gap-2"
+      >
         <input
           type="text"
           placeholder="Company"
           value={company}
           onChange={(e) => setCompany(e.target.value)}
+          className="flex-1 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <input
           type="text"
           placeholder="Role"
           value={role}
           onChange={(e) => setRole(e.target.value)}
+          className="flex-1 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <button type="submit">Add Job</button>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        >
+          Add Job
+        </button>
       </form>
 
-      <ul>
+      <ul className="space-y-3">
         {jobs.map(job => (
-          <li key={job.id}>
-            {job.company} — {job.role} ({job.status})
-            <button onClick={() => handleDelete(job.id)}>Delete</button>
+          <li
+            key={job.id}
+            className="bg-white p-4 rounded-lg shadow flex justify-between items-center"
+          >
+            <div>
+              <div className="font-semibold text-gray-900">{job.company}</div>
+              <div className="text-gray-600">{job.role}</div>
+              <div className="text-sm text-gray-500 mt-1">{job.status}</div>
+            </div>
+            <div className="flex gap-3">
+              <button
+                onClick={() => handleMore(job.id)}
+                className="text-gray-600 hover:text-gray-800 font-medium"
+              >
+                More
+              </button>
+              <button
+                onClick={() => handleDelete(job.id)}
+                className="text-red-600 hover:text-red-800 font-medium"
+              >
+                Delete
+              </button>
+            </div>
           </li>
         ))}
       </ul>
     </div>
-  )
+  </div>
+)
 }
+
 
 export default App
