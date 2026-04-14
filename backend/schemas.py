@@ -18,4 +18,5 @@ class JobResponse(JobCreate):
     id: int
     created_at: datetime
     updated_at: datetime
+    # Allow Pydantic to read from SQLAlchemy object attributes, not just dicts.
     model_config = {"from_attributes": True}
