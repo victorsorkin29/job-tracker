@@ -14,7 +14,11 @@ function JobItem({job, isExpanded, editData, onToggleExpand, onDelete, onSave, o
               <div className="text-sm text-gray-500 mt-1">{job.status}</div>
             </div>
             <div className="flex gap-3">
-              {job.salary && <div className="text-sm text-gray-500">{job.salary}</div>}
+              {job.salary && 
+                <div className="text-sm text-gray-500">
+                  ${job.salary}/{job.salary_type === 'hourly' ? 'hr' : job.salary_type === 'yearly' ? 'yr' : 'total'}
+                </div>
+              }
               {job.location && <div className="text-sm text-gray-500">{job.location}</div>}
               {job.url && (
                 <a
@@ -41,13 +45,24 @@ function JobItem({job, isExpanded, editData, onToggleExpand, onDelete, onSave, o
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-sm text-gray-600 mb-1">Salary</label>
-                  <input 
-                    type="text" 
-                    placeholder="Salary"
-                    value={editData.salary}
-                    onChange={e => onEditChange('salary', e.target.value)}
-                    className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      placeholder="Amount"
+                      value={editData.salary ?? ''}
+                      onChange={e => onEditChange('salary', e.target.value ? parseFloat(e.target.value) : null)}
+                      className="flex-1 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                    <select
+                      value={editData.salary_type}
+                      onChange={e => onEditChange('salary_type', e.target.value)}
+                      className="border border-gray-300 rounded px-2 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="yearly">Yearly</option>
+                      <option value="hourly">Hourly</option>
+                      <option value="total">Total</option>
+                    </select>
+                  </div>
                 </div>
                 <div>
                   <label className="block text-sm text-gray-600 mb-1">Location</label>

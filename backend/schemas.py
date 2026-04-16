@@ -7,7 +7,8 @@ class JobCreate(BaseModel):
     company: str
     role: str
     url: str = ""
-    salary: str = ""
+    salary: Optional[float] = None
+    salary_type: str = "yearly"
     location: str = ""
     status: str = "applied"
     notes: str = ""

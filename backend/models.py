@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, DateTime
+from sqlalchemy import Column, Integer, String, Text, DateTime, Float
 from database import Base
 from datetime import datetime, timezone
 
@@ -9,7 +9,8 @@ class Job(Base):
     company = Column(String, nullable=False)
     role = Column(String, nullable=False)
     url = Column(String, default="")
-    salary = Column(String, default="")
+    salary = Column(Float, nullable=True)
+    salary_type = Column(String, default="yearly")
     location = Column(String, default="")
     status = Column(String, default="applied")
     notes = Column(Text, default="")
