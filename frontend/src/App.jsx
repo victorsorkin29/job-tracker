@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import NewJobForm from './NewJobForm'
 import JobItem from './JobItem'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 
 function App() {
   // --- State ---
@@ -8,6 +10,7 @@ function App() {
   const [statusFilter, setStatusFilter] = useState('all')
   const [expandedIds, setExpandedIds] = useState(new Set())
   const [editFormData, setEditFormData] = useState({})
+  const [searchTerm, setSearchTerm] = useState('')
 
 
   // --- Data loading and API calls ---
@@ -83,9 +86,10 @@ const handleEditChange = (jobId, field, value) => {
   }))
 }
 
-const filteredJobs = statusFilter === 'all'
-  ? jobs
-  : jobs.filter(job => job.status === statusFilter)
+const filteredJobs = jobs
+  .filter(job => statusFilter === 'all' || job.status === statusFilter)
+  .filter(job => searchTerm === '' || job.company.toLowerCase().includes(searchTerm.toLowerCase()) 
+  || job.role.toLowerCase().includes(searchTerm.toLowerCase()))
 
 
   // --- Render ---
@@ -94,6 +98,16 @@ const filteredJobs = statusFilter === 'all'
     <div className="max-w-2xl mx-auto px-4">
       <h1 className="text-4xl font-bold text-gray-900 mb-6">Job Tracker</h1>
         <NewJobForm onSubmit={handleCreate} />
+        <div className="relative">
+          <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-3 text-gray-400" />
+          <input
+              type="text"
+              placeholder="Search" 
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 border border-gray-300 bg-white rounded px-3 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
         <div className="flex gap-2 mb-4">
           {['all', 'applied', 'interviewing', 'offer', 'rejected'].map(status => (
             <button

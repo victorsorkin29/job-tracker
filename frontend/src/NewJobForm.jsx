@@ -14,7 +14,7 @@ function NewJobForm({ onSubmit }) {
   return (
     <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 rounded-lg shadow mb-6 flex gap-2"
+        className="bg-white p-6 rounded-lg shadow mb-4 flex gap-2"
     >
         <input
             type="text"
